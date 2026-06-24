@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <style>
+            body{
+                text-align: center;
+                background: radial-gradient(pink,rgb(255, 0, 217));
+            }
+            h1{
+                z-index: 1;
+                color: white;
+                font-size: 8vw;
+                text-shadow:0 0 20px black;
+                animation: slideDown 3s ease;
+            }
+            p{
+                color: black;
+                font-size: 6vw;
+                text-shadow:0 0 20px white ;
+                animation: slideDown 4s ease;
+            }
+            img{
+                width: 90%;
+                max-width: 700px;
+                border-radius: 20px;
+                animation: slideDown 5s ease;
+            }
+            button{
+                background: orange;
+                color: white;
+                padding:12px 25px;
+                border: 1px solid black;
+                border-radius: 20px;
+                font-size: 7vw;
+                cursor: pointer;
+                animation: slideDown 5s ease;
+            }
+            #lc,
+            #rc{
+                position: fixed;
+                top: 0%;
+                width: 50%;
+                height: 100%;
+                background:
+                repeating-linear-gradient(
+                    90deg,
+                    darkred 0px,
+                    darkred 10px,
+                    red 10px,
+                    red 20px
+                );
+                z-index: 1000;
+                transition: 4s;
+            }
+            #lc{
+                left: 0;
+            }
+            #rc{
+                right: 0;
+            }
+            #loadingScreen{
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: red;
+                z-index: 10000;
+                color: white;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+            }
+            #bar{
+                width: 80%;
+                height: 5vw;
+                border: 2px solid white;
+                margin-top: 20px;
+            }
+            #progress{
+                width: 0%;
+                height: 100%;
+                background: white;
+            }
+            #noBtn{
+                position: absolute;
+                padding: 12px 25px;
+            }
+            #musicPage{
+                height: 100vh;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+            }
+            #playBtn{
+                width: 120px;
+                height: 120px;
+                border-radius: 50%;
+                border: none;
+                font-size: 50px;
+                background: rgb(254, 71, 71);
+                color: rgb(120, 0, 0);
+                transition: 0.3s;
+                cursor: pointer;
+            }
+            #enterBtn{
+                background: orange;
+                color: white;
+                padding: 12px 25px;
+                border-radius: 20px;
+            }
+            #playBtn:hover{
+                transform: scale(1.1);
+            }
+            #playBtn:active{
+                transform: scale(0.95);
+            }
+            .particle{
+                position: fixed;
+                font-size: 24px;
+                pointer-events: none;
+                animation: floatUp 6s linear forwards;
+            }
+            @keyframes floatUp{
+                0%{
+                    transform: translateY(0);
+                    opacity: 1;
+                }
+                100%{
+                    transform: translateY(-100vh);
+                    opacity: 0;
+                }
+            }
+            @keyframes slideDown{
+                from{
+                    opacity:0;
+                    transform:translateY(-100px);
+                }
+                to{
+                    opacity:1;
+                    transform:translateY(0);
+                }
+            }
+            @keyframes float{
+                0%{transform:translateY(0);}
+                50%{transform:translateY(-15px);}
+                100%{transform:translateY(0);}
+            }
+            @keyframes appear{
+                from{opacity:0;}
+                to{opacity:1;}
+            }
+            @keyframes wave{
+                0%,100%{
+                    transform:translateY(0);
+                }
+                50%{
+                    transform:translateY(-20px);
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div id="musicPage">
+            <h1>FIRST PLAY MUSIC THEN OPTIONS WILL APPEAR</h1>
+            <button id="playBtn"
+            onclick="startMusic()">▶️</button>
+            <br><br>
+            <button id="enterBtn"
+            style="display: none;"
+            onclick="enterWebsite()">
+            NOW CLICK HERE
+            </button>
+        </div>
+        <audio id="bgMusic" loop>
+            <source src="song.mp3"
+            type="audio/mpeg">
+        </audio>
+        <div id="loadingScreen">
+            <h1>Loading<span id="dots"></span></h1>
+            <div id="bar">
+                <div id="progress"></div>
+            </div>
+        </div>
+        <div id="mainContent"
+        style="display:none;">
+            <div id="lc"></div>
+            <div id="rc"></div>
+            <h1 class="title">HAPPY BIRTHDAY !</h1>
+            <p><b>Happy birthday to my favorite person!</b></p>
+            <img src="tenor1.png">
+            <br><br>
+            <img src="tenor2.png">
+            <br><br>
+            <button onclick="showPage('mainContent','page2')">
+            NEXT
+            </button>
+        </div>
+        <div id="page2"
+        style="display: none;">
+            <h1 class="title">HAPPIEST BIRTHDAY TO YOU EVER !</h1>
+            <img src="gif1.gif">
+            <br><br>
+            <button
+            onclick="showPage('page2','page3')">
+            NEXT
+            </button>
+        </div>
+        <div id="page3"
+        style="display: none;">
+            <h1 class="title">DID YOU LIKE IT ?</h1>
+            <p><b>JUST  KEEP ON TRYING "NO" YOU'LL GET SOMETHING</b></p>
+            <img src="gif2.gif">
+            <br><br>
+            <button
+            onclick="showPage('page3','page4')">
+            YES
+            </button>
+            <button id="noBtn">
+            NO
+            </button>
+        </div>
+         <div id="page4"
+        style="display: none;">
+            <h1 class="title">I KNOW YOU WILL SAY YES</h1>
+            <p>SO ONCE AGAIN HAPPY BIRTHDAY DEAR</p>
+            <img src="gif3.gif">
+        </div>
+        <script>
+            function startMusic(){
+                document.getElementById("bgMusic").play();
+                document.getElementById("enterBtn").style.display="inline-block";
+            }
+            function enterWebsite(){
+                document.getElementById("musicPage").style.display="none";
+                document.getElementById("loadingScreen").style.display="flex";
+                let progress=document.getElementById("progress");
+                let dots=document.getElementById("dots");
+                let width=0;
+                let dotCount=0;
+                let interval=setInterval(function(){
+                    width += 2;
+                    progress.style.width=width+"%";
+                    dotCount=(dotCount+1)%4;
+                    dots.innerText=".".repeat(dotCount);
+                    if(width>=100){
+                        clearInterval(interval);
+                        document.getElementById("loadingScreen").style.display="none";
+                        document.getElementById("mainContent").style.display="block";
+                        document.getElementById("lc").style.left="-50%";
+                        document.getElementById("rc").style.right="-50%";
+                    }
+                },50);
+            }
+            document.querySelectorAll(".title").forEach(title=>{
+                let letter=title.innerText.split("");
+                title.innerHTML="";
+                letter.forEach((letter,index)=>{
+                    let span=document.createElement("span");
+                    span.innerHTML=(letter==" ")?"&nbsp;":letter;
+                    span.style.display="inline-block";
+                    span.style.animation="wave 1s infinite";
+                    span.style.animationDelay=`${index*0.1}s`;
+                    title.appendChild(span);
+                });
+            });
+            setInterval(function(){
+                    let particle=document.createElement("div");
+                    particle.className="particle";
+                    particle.innerHTML=Math.random()>0.5?"❤️":"✨";
+                    particle.style.left=Math.random()*window.innerWidth+"px";
+                    particle.style.top=Math.random()*window.innerHeight+"px";
+                    particle.style.fontSize=(Math.random()*20+15)+"px";
+                    document.body.appendChild(particle);
+                    setTimeout(function(){
+                        particle.remove();
+                    },6000);
+            },300);
+            function showPage(current,next){
+                document.getElementById(current).style.display="none";
+                document.getElementById(next).style.display="block";
+            }
+            let noBtn=document.getElementById("noBtn");
+            let texts=[
+                "NO",
+                "THINK AGAIN",
+                "REALLY?",
+                "ARE YOU SURE?",
+                "LAST CHANCE!",
+                "CLICK YES 😜"
+            ];
+            let current=0;
+            function moveButton(){
+                let x= Math.random()*(window.innerWidth - 120);
+                let y= Math.random()*(window.innerHeight - 60);
+                noBtn.style.left = x + "px";
+                noBtn.style.top = y + "px";
+                current=(current+1)%texts.length;
+                noBtn.innerHTML=texts[current];
+            }
+            noBtn.addEventListener("mouseover",moveButton);
+            noBtn.addEventListener("touchstart",function(e){
+                e.preventDefault();
+                moveButton();
+            });
+        </script>
+    </body>
+</html>
